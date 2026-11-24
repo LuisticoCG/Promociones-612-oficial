@@ -1,428 +1,384 @@
 <!DOCTYPE html>
 <html lang="es">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>PROMOCIONES612 - Lucha Libre</title>
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    .seccion { display: none; }
-    .seccion.activa { display: block; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promociones 612 Oficial | Lucha Libre La Paz, BCS</title>
+<meta name="description" content="Promociones 612 Oficial - Promotora de Lucha Libre de La Paz, Baja California Sur. Roster, eventos, escuela de lucha libre y galeria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Todo el diseño vive en styles.css -->
+<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#0d0d10">
+<!-- Marca la página como "con JavaScript" para que las animaciones no oculten nada si el script falla -->
+<script>document.documentElement.className += " js";</script>
 </head>
-<script>
-let lastScrollTop = 0;
-window.addEventListener("scroll", function() {
-  let header = document.querySelector("header");
-  let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-
-  if (currentScroll > lastScrollTop) {
-    // desplazando hacia abajo
-    header.style.top = "-80px"; // lo escondes
-  } else {
-    // hacia arriba
-    header.style.top = "0";
-  }
-  lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-}, false);
-
-</script>
-
-
 <body>
-  <!-- HEADER -->
-  <header>
-    <a href="#" onclick="mostrarSeccion('inicio')">
-      <img src="img/logo.png" alt="PROMOCIONES612" class="logo-header">
-    </a>
-    <nav>
-      <a href="#" onclick="mostrarSeccion('inicio')">Inicio</a>
-      <a href="#" onclick="mostrarSeccion('eventos')">Eventos</a>
-      <a href="#" onclick="mostrarSeccion('roster')">Roster</a>
-      <a href="#" onclick="mostrarSeccion('escuela')">Escuela</a>
-      <a href="#" onclick="mostrarSeccion('contacto')">Contacto</a>
-    </nav>
-  </header>
+<!-- Pantalla de carga: se quita sola cuando termina de cargar -->
+<div class="preloader" aria-hidden="true"><span class="preloader-num">612</span><div class="preloader-barra"></div></div>
+<!-- Barra de progreso de lectura (se llena al bajar) -->
+<div class="progreso" id="progreso"></div>
 
-  <!-- INICIO -->
-  <section id="inicio" class="seccion activa inicio-hero">
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <h1 class="hero-title">¡Bienvenido a <span>PROMOCIONES612OFICIAL.COM</span>!</h1>
-    <p class="hero-text">
-      Aquí encontrarás las últimas noticias, próximos eventos y todo lo relacionado 
-      con la promotora número 1 de Baja California Sur. 
-    </p>
-    <p class="hero-subtext">⚡ Desplázate con confianza y disfruta la experiencia ⚡</p>
-    
-    <a href="#" onclick="mostrarSeccion('eventos')" class="btn btn-principal">Ver Próximos Eventos</a>
-    <a href="#" onclick="mostrarSeccion('roster')" class="btn btn-secundario">Conoce el Roster</a>
+<!-- ===== CABECERA: logo y menú de navegación (fijo arriba) ===== -->
+<header id="top">
+  <nav>
+    <a href="#inicio" class="logo">
+      <img src="images/logo.png" alt="Promociones 612 Oficial">
+      <span class="logo-txt">PROMOCIONES <span>612</span></span>
+    </a>
+    <ul class="nav-links" id="menu">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#roster">Roster</a></li>
+      <li><a href="#eventos">Eventos</a></li>
+      <li><a href="#escuela">Escuela</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<!-- ================= INICIO / QUIENES SOMOS ================= -->
+<section id="inicio" class="hero">
+  <!-- Lienzo donde se dibujan las brasas animadas -->
+  <canvas id="brasas" aria-hidden="true"></canvas>
+  <div class="hero-contenido">
+    <p class="tag">Lucha Libre en La Paz, BCS</p>
+    <h1>PROMOCIONES <span>612</span><br>OFICIAL</h1>
+    <p>La casa de la lucha libre en La Paz, Baja California Sur. Espectáculo, talento local y pasión sobre el ring. Ven a vivir la función más emocionante de la peninsula.</p>
+    <!-- Palabras que se escriben solas (las cambia script.js) -->
+    <p class="hero-rota">Ven a ver a los <strong id="rota">rudos</strong></p>
+    <div class="hero-botones">
+      <a href="#eventos" class="btn">Próximo Evento</a>
+      <a href="#roster" class="btn btn-oro">Ver Roster</a>
+    </div>
   </div>
 </section>
 
-
-  <!-- EVENTOS -->
-
-  <section id="eventos" class="seccion">
-    <div class="evento">
-      <h2>🦇 Gravity en Ciudad Constitución</h2>
-      <p>📍 Cancha Fanmanía – 19 de Septiembre</p>
-      <img src="img/eventos/gvrcc.jpeg" alt="Flyer Gravity" class="flyer">
-      <button class="ver-detalles-btn" onclick="toggleDetalles('detalles-gravity2')">Ver detalles</button>
-      <div id="detalles-gravity2" class="detalles-evento">
-          <p><strong>¡Promociones 612 lo hace posible! Y en su misión de llevar la mejor lucha libre hacia todo el estado, llega a ciudad constitución con una verdadera noche mexicana, donde el protagonista será la estrella internacional, directamente desde AEW, el astronauta: Gravity, quien por primera vez visita el estado de Baja California Sur. Ven y disfruta de este evento patrio lleno de traidción y emociones, donde los mejores luchadores del estado se enfrentarán a lo mejor de la tierra de Guadalajara, ya que el ídolo: El Enviado vendrá nuevamente de visita junto con sus eternos rivales, Reycko y Mr Raggae, miembros de la Cli-k y por primera vez llega la ciudad: Aliado De Dios, compra tus boletos y no te quedes fuera de este gran evento.</p>
-        <p><strong>Luchadores confirmados:</strong> Gravity, El Enviado, Aliado de Dios, Ninja Dragon, Reycko,  Mr Raggaeo, Soberbio, La Mole, Halcon Fire, Joker Clown, Chango Style</p>
-        <p><strong>🎫 Primera fila:</strong> $450</p>
-        <p><strong>🎫 Segunda Fila:</strong> $400</p>
-        <p><strong>🎫 Ringside:</strong> $300</p>
-        <p><strong>🎫 Gradas:</strong> $200</p>
-        
-        <a href="https://wa.me/526681645434?text=Hola%20quiero%20comprar%20boletos%20para%20Gravity%20en%20Ciudad%20Constitución" 
-   class="boton-boletos" target="_blank">
-   🎟️ Comprar Boletos
-</a>
-        
-      </div>
-    </div>
-<div id="modal" class="modal">
-    <div class="modal-contenido">
-      <span class="cerrar" onclick="cerrarModal()">&times;</span>
-      <h3 id="boleto-tipo"></h3>
-      <p id="boleto-precio"></p>
-      <form id="form-compra">
-        <label>Cantidad:</label>
-        <input type="number" id="cantidad" min="1" max="10" value="1">
-        <button type="submit">Pagar con tarjeta</button>
-      </form>
-    </div>
+<!-- ================= CINTA CON AVISOS (se mueve sola) ================= -->
+<div class="cinta" aria-hidden="true">
+  <div class="cinta-pista">
+    <span>Lucha libre en La Paz</span><i></i><span>Cierre de temporada: sábado 5 de diciembre</span><i></i><span>El Santo Jr. regresa a BCS</span><i></i><span>Escuela de lucha libre para niños, jóvenes y adultos</span><i></i>
   </div>
-  
-    <div class="evento">
-      <h2>🦇 Gravity en La Paz</h2>
-      <p>📍 Sindicato de Burócratas – 20 de Septiembre</p>
-      <img src="img/eventos/grvlpaz.jpeg" alt="Flyer Gravity" class="flyer">
-      <button class="ver-detalles-btn" onclick="toggleDetalles('detalles-gravity')">Ver detalles</button>
-      <div id="detalles-gravity" class="detalles-evento">
-          <p><strong>La Paz B.C.S. Es territorio 612 y con este evento lo sigue demostrando, continuando con la gran gira del estado, la casa de 612 recibirá de visita a la estrella internacional, directamente desde AEW, el astronauta: Gravity, quien pisa por primera vez en su carrera las tierras paceñas. Sin embargo, no viene solo, lo mejor del territorio independiente hace presencia representados por Aliado De Dios (quien será su primera vez en la ciudad) y los ya conocidos y queridos por la aficion paceña, El Enviado viene a rendir cuentas con sus eternos rivales Reycko y Mr  Reggae miembros de la Cli-k. Y nuestro talento local no se queda atrás, pues veremos en acción a los siempre queridos Ninja Dragon, Joker Clown, La mole y más. No te pierdas este gran evento y celebra el mes patrio, el mes de la lucha libre con promociónnes 612, tendremos una noche de kermes para que disfrutes con tus amigos y familiares.</p>
-        <p><strong>Luchadores confirmados:</strong> Gravity, El Enviado, Aliado de Dios, Ninja Dragon, Reycko, Mr Raggae, Joker Clown, Soberbio, Chango Styles, La Mole, Halcon Fire</p>
-       <p><strong>🎫 Primera fila:</strong> $450</p>
-        <p><strong>🎫 Segunda Fila:</strong> $400</p>
-        <p><strong>🎫 Ringside:</strong> $300</p>
-        <p><strong>🎫 Gradas:</strong> $200</p>
-        <a href="https://wa.me/526681645434?text=Hola%20quiero%20comprar%20boletos%20para%20Gravity%20en%20La%20Paz" 
-   class="boton-boletos" target="_blank">
-   🎟️ Comprar Boletos
-</a>
-
-        
-      </div>
-    </div>
-
-    
-    <div class="evento">
-      <h2>🦇 Noche de Muertos</h2>
-      <p>📍 Cancha Fanmania – 31 de Octubre</p>
-      <img src="img/eventos/krzcc.jpeg" alt="Flyer Noche de Muertos" class="flyer">
-      <button class="ver-detalles-btn" onclick="toggleDetalles('detalles-muertos2')">Ver detalles</button>
-      <div id="detalles-muertos2" class="detalles-evento">
-         <p><strong>Promociones 612 mantiene vivas las tradiciones mexicanas y el día de celebrar a nuestros santos difuntos no sería la excepción, por lo que te invitamos a este gran evento con temática de día de muertos, el cual continúa con la gran gira de promociones 612 por todo el estado, la primera parada como ya es costumbre, Ciudad Constitución contará con la presencia protagónica, del heredero del gran legado de la Parka: ¡Karis La Momia Jr!, quien visita por primera vez Baja California Sur, pero no viene solo, directamente desde Japón, de la empresa NOAH, Kalibus y del circuito independiente, Vikingo Jr hará aparición. Las estrellas locales también vendrán a derrochar todo su talento para que los disfrutes como siempre, no te quedes fuera, aparta tus boletos y por cierto, llévate tu disfraz que habrá sorpresas.</p>
-        <p><strong>Luchadores confirmados:</strong> Karis la Momia Jr, Kalibus, Vikingo Jr, El Enviado, Reycko, Mr Reggae, Ninja Dragon, Joker Clown, La Mole, Soberbio, Chango Styles, Halcon Fire</p>
-        <p><strong>🎫 Primera fila:</strong> $450</p>
-        <p><strong>🎫 Segunda Fila:</strong> $400</p>
-        <p><strong>🎫 Ringside:</strong> $300</p>
-        <p><strong>🎫 Gradas:</strong> $200</p>
-        <a href="https://wa.me/526681645434?text=Hola%20quiero%20comprar%20boletos%20para%20Karis%20en%20Ciudad%20Constitución" 
-   class="boton-boletos" target="_blank">
-   🎟️ Comprar Boletos
-</a>
-
-      </div>
-    </div>
-
-    <div class="evento">
-      <h2>🦇 Noche de Muertos</h2>
-      <p>📍 Sindicato de Burócratas – 01 de Noviembre</p>
-      <img src="img/eventos/karlpz.jpeg" alt="Flyer Noche de Muertos" class="flyer">
-      <button class="ver-detalles-btn" onclick="toggleDetalles('detalles-muertos')">Ver detalles</button>
-      <div id="detalles-muertos" class="detalles-evento"> 
-      <p><strong>La Paz BCS siempre celebra sus tradiciones y con Promociones 612, esto solo aumenta, no te pierdas este gran evento temático de día de muertos, donde la lucha libre rendirá el mejor tributo y en esta ocasión la tierra paceña contará con una visita de ultratumba, el heredero del gran legado de la Parka: Karis la Momia Jr visita el puerto por primera vez en su carrera, en una noche espectacular donde grandes nombres también hacen aparición, directamente de la empresa japonesa NOAH, llega Kalibus y desde el circuito independiente: Vikingo Jr viene a marcar historia en la tierra más caliente. Nuestro talento local tendrá que medirse y demostrar porque tienen el derecho de ser expuestos en los mejores escenarios del país, los ya conocidos y queridos Ninja Dragon, La Mole, Joker Cown y mas estarán representando a su ciudad demostrando el poderío paceño. No te puedes perder este gran evento, donde habrá muchas sorpresas y deberás traer tu mejor disfraz para poder ganar un regalito que te encantará.</p>
-        <p><strong>Luchadores confirmados:</strong> Karis la Momia JR, Kalibus, Vikingo JR, El Enviado, Reycko, Mr Reggae, Ninja Dragon, Joker Clown, La Mole, Soberbio, Chango Styles, Halcon Fire</p>
-        <p><strong>🎫 Primera fila:</strong> $450</p>
-        <p><strong>🎫 Segunda Fila:</strong> $400</p>
-        <p><strong>🎫 Ringside:</strong> $300</p>
-        <p><strong>🎫 Gradas:</strong> $200</p>
-      <a href="https://wa.me/526681645434?text=Hola%20quiero%20comprar%20boletos%20para%20Karis%20en%20La20Paz" 
-   class="boton-boletos" target="_blank">
-   🎟️ Comprar Boletos
-</a>
-
-      </div>
-    </div>
-
-    <div class="evento">
-      <h2>⚡ Noche Mística</h2>
-      <p>📍 Sindicato de Burócratas – 06 de Diciembre</p>
-      <img src="img/eventos/mislpz.jpg" alt="Flyer Noche Mística" class="flyer">
-      <button class="ver-detalles-btn" onclick="toggleDetalles('detalles-mistica')">Ver detalles</button>
-      <div id="detalles-mistica" class="detalles-evento">
-          <p><strong>¡PROMOCIONES 612 LO HACE POSIBLE! y en nuestro cierre de temporada contaremos con la presencia del último boom de la lucha libre, el Rey de Plata y Oro: Místico visita el estado de Baja California Sur en la denominada "Lucha de Reyes" reviviendo uno de los clásicos del Consejo Mundial de Lucha Libre: Místico vs Bárbaro Cavernario, en una de las funciones más esperadas por toda la afición sudcaliforniana. Además, nosotros te escuchamos y sabemos quienes han sido tus luchadores favoritos alrededor del año por lo que en el gran evento final de Promociones 612 del 2025, todos los luchadores que recibieron el grito de “Esto es Lucha” estarán presentes, El Enviado, La Cli-K, Santi Bentacourt, Kaiuju estarán presentes junto con nuestro gran talento local que vendrán a marcar el poderío paceño para darle a toda nuestra familia un bonito cierre de año. Recuerda que hay cupo limitado por lo que adquiere tus boletos en esta preventa.</p>
-        <p><strong>Luchadores confirmados:</strong> Místico, Bárbaro Cavernario, El Enviado, Reycko, Santi Bentacourt, Kaiuju, Mr Raggae, Ninja Dragon, Joker Clown, La Mole, Soberbio</p>
-        <p><strong>🎫 Primera fila:</strong> $1,200</p>
-        <p><strong>🎫 Segunda Fila:</strong> $900</p>
-        <p><strong>🎫 Terca Fila:</strong> $800</p>
-        <p><strong>🎫 Cuarta Fila:</strong> $700</p>
-        <p><strong>🎫 Ringside:</strong> $600</p>
-        <p><strong>🎫 Gradas:</strong> $500</p>
-       <a href="https://wa.me/526681645434?text=Hola%20quiero%20comprar%20boletos%20para%20Mistico%20en%20La%20Paz" 
-   class="boton-boletos" target="_blank">
-   🎟️ Comprar Boletos
-</a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ROSTER -->
-  <section id="roster" class="seccion roster">
-    <h2>💥 Roster Oficial PROMOCIONES612</h2>
-    <h2>Luchadores</h2>
-    <div class="roster-grid ">
-      
-      <div class="luchador" onclick="mostrarModal('Ninja Dragon', 'img/roster/Ninja.JPG', 'Origen: Ciudad Obregón, Sonora','Fecha de nacimiento: 29 de marzo de 1993','Debut profesional: 8 de noviembre de 2008','Nombre anterior: Steel Dragon','Apodo: El Amo del Fuego','Campeonatos: Campeonato de Parejas MWL','Maestros: El Murciélago, Dhariuz, Súper Sonic','Facciones: Samurai Brothers (junto a Hijo de Penta Black)','Ninja Dragon es un luchador versátil, capaz de adaptarse a diversos estilos sobre el cuadrilátero. Domina el arte del llaveo y contrallaveo, combina movimientos aéreos con rudeza clásica, y no teme adentrarse en terrenos extremos cuando la ocasión lo exige. Su estilo se caracteriza por los castigos de alto impacto, con una ejecución precisa y espectacular.','Apodado El Amo del Fuego, este sobrenombre no es solo simbólico: en cada presentación, hace su entrada portando una antorcha con la que escupe fuego, reforzando su imagen mitológica y su conexión con los elementos. Este ritual ha convertido sus apariciones en una experiencia inolvidable para el público.',' El nombre de Ninja Dragon surgió tras perder su anterior identidad como Steel Dragon en una lucha ante Dhariuz en la MWL en 2019. Lejos de marcar una caída, este cambio significó una evolución en su carrera.','Actualmente, Ninja Dragon es una figura clave en Promociones 612, donde se ha consolidado como un referente del circuito luchístico en Baja California Sur. Se ha convertido en el rival a vencer para figuras nacionales e internacionales, destacando como un joven veterano con gran proyección y respeto en el medio.')">
-        <img src="img/roster/Ninja.JPG" alt="Ninja Dragon">
-        <h3>Ninja Dragon</h3>
-        <p>• El Amo del Fuego</p>
-      </div>
-
-      <div class="luchador" onclick="mostrarModal('Joker Clown', 'img/roster/Joker.JPG', 'La lucha libre tiene varios estilos; extrema, excéntrica, del barrio. Pero el Underground es representado solo por uno, el más chico de una antigua tercia que se fue abriendo paso, un luchador donde no le importa si lucha en la primera o en la final, lo importante es dar una buena función y desquitar el boleto.',' No importa si la lucha es extrema, a ras de lona, aérea, de eso se trata el under, observar, adaptarse, sobrevivir y como en el póker,el Joker es el mejor comodín. ','Les presento a ustedes; damas, caballeros, niños, niñas o con lo que chingados se identifiquen, al mundialmente desconocido, al del estilo underground !!!JOKERCLOWN¡¡¡')">
-        <img src="img/roster/Joker.JPG" alt="Joker Clown">
-        <h3>Joker Clown</h3>
-        <p>• El del estilo underground</p>
-      </div>
-
-      <div class="luchador" onclick="mostrarModal('Jet Lee', 'img/roster/jetlee.jpeg','Soy originario de Tlaxcala capital, con 25 años como luchador con máscara, también soy un gladiador con vestimenta de tipo oriental con un estilo universal.',' Ni técnico ni rudo, más conocido como  El Artemarcialista de Fama Internacional, su Majestad: Jet Lee.',' Con una lucha a ras de lona, con lucha aérea y mezclando las artes marciales con la lucha libre profesional, para estar al gusto del público de pequeños y grandes.',' Con giras en la mayor parte de la república mexicana, Centrosudamerica, parte del Caribe, Europa y Japón.',' He trabajado para las dos más grandes empresas en México, ahora en la actualidad solo por el circuito independiente... ⛩️☯️🥋🈯🐉🇨🇳🇲🇽.')">
-        <img src="img/roster/jetlee.jpeg" alt="Jet Lee">
-        <h3>Jet Lee</h3>
-        <p>• El Artemarcialista de fama internacional</p>
-      </div>
-
-      <div class="luchador" onclick="mostrarModal('Chuy Molina', 'img/roster/chuy.jpg', 'Bando: Rudo y Técnico','Movimiento favorito: la bomba y lariato', 'Debut: 30 junio 2014', 'Originario: Guaymas, Sonora', 'Campeonatos: actualmente Campeón Universal Aztlan L.L, Campeón TCW pesos completos 🇺🇸')">
-        <img src="img/roster/chuy.jpg" alt="Chuy Molina">
-        <h3>Chuy Molina</h3>
-        <p>• El Recio del Puerto</p>
-      </div>
-
-      <div class="luchador" onclick="mostrarModal('La Mole', 'img/roster/mole.jpg', 'Escuela: Técnica y Ruda ','Bando: Rudo', 'Debut: 22.11.2022', 'Maestros: Guason, Vengador Águila, El Infernal (RIP), Alex Dinamo.',' Rivalidades actuales: Angelix, Jeet  Lee, Jocker Clown, Ninja Dragon.','Ha participado: en triangular y cuadrangular de mascaras y cabellera.','Logros: Cabellera de Angelix, segundo lugar torneo de pareja con Jesús Molina.','integrante de: DEMOLICIÓN INFERNAL, primera facción en La Paz, B. C. S.')">
-        <img src="img/roster/mole.jpg" alt="La Mole">
-        <h3>La Mole</h3>
-        <p>• Rebelde de los 4 fantásticos</p>
-      </div>
-
-      <div class="luchador" onclick="mostrarModal('El Enviado', 'img/roster/Enviado.JPG', 'Debutó hace 13 años un 24 de noviembre. Originario de Guadalajara Jalisco, El Enviado es uno de los luchadores mas idolatrados por toda la afición Sudcaliforniana, siendo siempre pedido en las funciones de Promociones612.','Con grandes logros en máscaras, cabelleras y campeonatos, destacando ser el primer campeón Supremo de la Paz B.C.S','Ha participado en grandes empresas como AAA, The Crash y todo el circuito independiente de México siempre siendo protagonista de la lucha más destacada de la noche. ')">
-        <img src="img/roster/Enviado.JPG" alt="El Enviado">
-        <h3>El Enviado</h3>
-        <p>• Rey del Aire</p>
-      </div>
-       
-    </div>
-    
-  
-        <h2>Staff </h2>
-         <div class="staff-section">
-          <button id="toggleStaffBtn" class="btn btn-secundario">👥 Ver Staff</button>
-        <div id="staffContainer" class="roster-grid" style="display:none;">
-          <div class="luchador" onclick="mostrarModal('Axel Evans', 'img/roster/axel.jpg', 'Me llamaré el Padrino.',' Luchador, promotor, referee y Presidente de Lucha Reyes Asociación.',' Debut como luchador:  Abril del 2015 con el nombre de: El Muerte, posteriormente creé a la promotora MWL, siendo uno de los promotores de la nueva generación. ','Perdí mi máscara por iniciativa propia para entrar en el concurso para Rey del Carnaval 2017, mismo año cambió mi nombre a “Axel Evans”. ','En el 2019 fue mi retiro como luchador para convertirme en referee en un evento en San José, octubre 19.',' Orgulloso por ser el único promotor con tener 4 títulos vigentes y avalados por la comisión, como son los campeonatos de parejas, campeonato supremo, campeonato extremo y el campeonato de peso pesado.',' fui impulsor de nuevos valores y creador de dos escuelas de lucha libre. En los últimos años me dediqué apoyar a ciertos promotores a hacer eventos y por lo último soy referee exclusivo y oficial de promociones 612')">
-        <img src="img/roster/axel.jpg" alt="Axel Evans">
-        <h3>Axel Evans</h3>
-        <p>Referee</p>
-      </div>
-
-      <div class="luchador" onclick="mostrarModal('Nahy Sandoval', 'img/roster/nahy.jpeg',  'Con trabajos destacados en eventos deportivos, sociales y culturales, Nahy Sandoval ha construido un estilo auténtico dentro de la lucha libre, capturando la emoción del ring, la energía del público y la esencia de cada personaje. Combina talento, compromiso y una visión que logra que cada función, cada momento y cada luchador quede en la memoria colectiva, inspirando, impulsando y preservando la historia de la lucha libre sudcaliforniana.','Su lente ha capturado no solo el crecimiento de Promociones612 sino también eventos de gran relevancia como Miss Universo México 2024 en Cancún, el Torneo Nacional Interfiliales 2025 en Aguascalientes y una gira con DTU Lucha Profesional Mexicana por Tampico, Córdoba e Iguala, llevando su mirada fotográfica a nuevos estilos, públicos y escenarios.','Conoce más de su trabajo en Nahy Sandoval - Fotografía','Contáctala al (612) 197 2238')">
-        <img src="img/roster/nahy.jpeg" alt="Nahy Sandoval">
-        <h3>Nahy Sandoval</h3>
-        <p>Fotógrafa Oficial</p>
-      </div>
-
-      <div class="luchador" onclick="mostrarModal('Yessy Rodman', 'img/roster/Yessy.jpeg', 'Yessy RodMan es una cantante versátil y animadora de eventos sociales nacida en la Paz, Baja California Sur. ','Descubrió su gusto por la música desde muy pequeña cantando para su familia; en el año 2020 empezó a subir videos musicales a sus redes sociales dando a conocer su talento musical y a conectar con el público; abriéndose paso para realizar trabajos en el ámbito del canto presentándose en diversos eventos especiales tales como eventos deportivos, festivales navideños, en colonias populares y festivales gastronómicos en restaurantes captando así la atención del público en general.',' Se ha presentado en eventos culturales como lo son la Expo mujer rural 2024 en La Paz BCS, en el festival de los artesanos 2024 que tuvo lugar en el poblado el triunfo BCS, en el presente se dedica a amenizar eventos especiales tales como funciones de boxeo, de lucha libre buscando así estar entre el gusto del público e interactuar con las familias sudcalifornianas a través de su música y su voz')">
-        <img src="img/roster/Yessy.jpeg" alt="Yessy Rodman">
-        <h3>Yessy Rodman</h3>
-        <p>Cantante</p>
-      </div>
-
-      <div class="luchador" onclick="mostrarModal('Kike', 'img/roster/kike.jpeg',  'Entre las diversas tareas que Enrique apoya, el es entrenador de boxeo, deportista de alto rendimiento, el apoyo de usted y mio en coordinación de eventos.')">
-        <img src="img/roster/kike.jpeg" alt="Kike">
-        <h3>Kike</h3>
-        <p>AKA: Blue Demon</p>
-      </div>
-
-      <div class="luchador" onclick="mostrarModal('Cesar Galindo', 'img/roster/cesar.jpeg', 'Hola, yo me llamo: César Iván Galindo Romero. Soy originario de la ciudad de México, tengo 15 años viviendo en la ciudad de la paz BCS. Soy oficial yesero que es trabajo dentro de la construcción, entonces hace 15 años conocí a mi amigo patrón: El ingeniero Jesús Antonio Sánchez Félix, el creador de la promotora 612 y desde hace 3 años que inició en su aventura de volver a renacer lo que por muchos años ya se había perdido: El ambiente de lucha libre. ','Hoy formo parte del staff de promociones 612.')">
-        <img src="img/roster/cesar.jpeg" alt="Cesar">
-        <h3>Cesar Galindo</h3>
-        <p>Staff</p>
-      </div>
-
-      <div class="staff" onclick="mostrarModal('Guadalupe Soto', 'img/roster/guadalupe.jpeg', 'Hola, mi nombre es Guadalupe Elizabeth Soto Ojeda. Soy originaria de la ciudad de La Paz, B.C.S.',' Actualmente soy encargada de una de las papelerías más reconocidas del estado.',' Conozco desde hace 10 años al Ingeniero Sánchez Félix, creador de la promotora 612. Hace 3 años inició este proyecto para traer nuevamente la lucha libre a nuestro estado, y desde hace un año y medio formo parte del staff y de la familia 612.',' Mi labor es administrar la venta en barra y encargarme de los pagos al equipo de Promociones 612. ','Me siento muy feliz de formar parte de esta gran familia.')">
-        <img src="img/roster/guadalupe.jpeg" alt="Guadalpe soto">
-        <h3>Guadalupe Soto</h3>
-        <p>Staff</p>
-      </div>
-
-      <div class="luchador" onclick="mostrarModal('Romina Zaragoza', 'img/roster/romina.jpeg', 'Hola, mi nombre es Romina Maridel Zaragoza Soto . Soy originaria de la ciudad de La Paz, B.C.S.',' Actualmente soy estudiante de preparatoria, curso la especialidad de administración de empresas. ','Conozco desde hace más 6 años al Ing. Jesús Sánchez Félix, creador de la promotora 612. Hace 3 años inició este proyecto para traer nuevamente la lucha libre a nuestro estado, y desde hace un año y medio formo parte del staff y familia Promociones 612.',' Me siento muy feliz de formar parte de esta gran familia. Por qué solo promociones 612 lo hace posible')">
-        <img src="img/roster/romina.jpeg" alt="Romina Zaragoza">
-        <h3>Romina Zaragoza</h3>
-        <p>Staff</p>
-      </div>
-      </div>
-
 </div>
-       
-        </section>
 
-  <!-- ESCUELA -->
-  <section id="escuela" class="seccion">
-    <h2>📚 Escuela de Lucha Libre PROMOCIONES612</h2>
-    <div class="escuela-grid">
-      <img src="img/escuela/escuela1.jpeg" alt="Clase de lucha libre">
-      <img src="img/escuela/escuela2.jpeg" alt="Entrenamiento en ring">
-      <img src="img/escuela/escuela3.jpeg" alt="Luchadores en formación">
-       <img src="img/escuela/escuela4.jpeg" alt="Luchadores en formación">
-    </div>
-  </section>
-
-  <!-- CONTACTO -->
-  <section id="contacto" class="seccion">
-    <footer>
-  <footer>
-  <p>
-    <a href="https://www.instagram.com/promociones612oficial?igsh=c3EwZDFnMDNmNGFn" target="_blank">
-      <i class="fab fa-instagram"></i> @promociones612oficial
-    </a>
-  </p>
-  <p>
-    <a href="https://www.facebook.com/share/16x75WYi5e/?mibextid=wwXIfr" target="_blank">
-      <i class="fab fa-facebook"></i> promociones612oficial
-    </a>
-  </p>
-  <p>
-    <a href="https://wa.me/526681645434" target="_blank">
-      <i class="fab fa-whatsapp"></i> (668) 164 5434
-    </a>
-  </p>
-  <p>© 2025 PROMOCIONES612OFICIAL</p>
-</footer>
-
-</footer>
-  </section>
-
-  <!-- MODAL -->
-  <div id="modal-roster" class="modal">
-    <div class="modal-contenido">
-      <span class="cerrar" onclick="cerrarModal()">&times;</span>
-      <img id="modal-img" src="" alt="" class="modal-img">
-      <h2 id="modal-nombre"></h2>
-      <p id="modal-info"></p>
-      <p id="modal-descripcion"></p>
-      <p id="modal-descripcion2"></p>
-      <p id="modal-descripcion3"></p>
-      <p id="modal-descripcion4"></p>
-      <p id="modal-descripcion5"></p>
-      <p id="modal-descripcion6"></p>
-      <p id="modal-descripcion7"></p>
-      <p id="modal-descripcion8"></p>
-      <p id="modal-descripcion9"></p>
-      <p id="modal-descripcion10"></p>
-     
-               
+<section id="nosotros" class="seccion">
+  <div class="contenedor">
+    <div class="nosotros-grid">
+      <div class="nosotros-fotos">
+        <img loading="lazy" src="images/nosotros-1.jpg" alt="Lucha libre">
+        <img loading="lazy" src="images/nosotros-2.jpg" alt="Evento">
+        <img loading="lazy" src="images/nosotros-3.jpg" alt="Aficion">
+      </div>
+      <div class="nosotros-txt">
+        <h2>QUIENES <span>SOMOS</span></h2>
+        <p>Somos <strong>Promociones 612 Oficial</strong>, una promotora de lucha libre con base en La Paz, Baja California Sur, dedicada a llevar funciones de calidad a toda la comunidad paceña y a formar a las nuevas generaciones de luchadores.</p>
+        <p>Trabajamos con talento local y regional para ofrecer espectaculos llenos de adrenalina, respeto y tradición. Cada función es una fiesta para la familia, el barrio y todos los fanaticos del pancracio.</p>
+        <div class="stats">
+          <div class="stat"><b data-count="612">612</b><small>La Paz, BCS</small></div>
+          <div class="stat"><b data-count="50" data-prefix="+">+50</b><small>Eventos realizados</small></div>
+          <div class="stat"><b data-count="100" data-suffix="%">100%</b><small>Lucha 100% paceña</small></div>
+        </div>
+      </div>
     </div>
   </div>
+</section>
 
-  <script>
-    function mostrarSeccion(id) {
-      document.querySelectorAll('.seccion').forEach(seccion => seccion.classList.remove('activa'));
-      document.getElementById(id).classList.add('activa');
-    }
+<!-- ================= ROSTER ================= -->
+<section id="roster" class="seccion bloque-fondo">
+  <div class="contenedor">
+    <h2 class="seccion-titulo">EL <span>ROSTER</span></h2>
+    <p class="seccion-sub">Luchadores y Staff de Promociones 612</p>
 
-    function toggleDetalles(id) {
-      const detalles = document.getElementById(id);
-      detalles.style.display = detalles.style.display === 'block' ? 'none' : 'block';
-    }
+    <h3 class="sub-cat">Luchadores</h3>
+    <!-- Filtros: todos, solo rudos o solo técnicos (funcionan con script.js) -->
+    <div class="filtros" role="group" aria-label="Filtrar luchadores">
+      <button class="filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button class="filtro" data-filtro="rudo" aria-pressed="false">Rudos</button>
+      <button class="filtro" data-filtro="tecnico" aria-pressed="false">Técnicos</button>
+    </div>
+    <div class="grid-cards" id="luchadores">
+      <!-- LUCHADOR 1 -->
+      <article class="card" data-rol="rudo">
+        <div class="card-img"><img loading="lazy" src="images/luchador-1.jpg" alt="Foto de NINJA DRAGON"></div>
+        <div class="card-body">
+          <h4>NINJA DRAGON</h4>
+          <p class="rol">Rudo</p>
+          <p>El Amo del fuego. </p>
+        </div>
+      </article>
+      <!-- LUCHADOR 2 -->
+      <article class="card" data-rol="tecnico">
+        <div class="card-img"><img loading="lazy" src="images/luchador-2.jpg" alt="Foto de Joker Clown"></div>
+        <div class="card-body">
+          <h4>Joker Clown</h4>
+          <p class="rol">Tecnico</p>
+          <p>El del estilo Underground.</p>
+        </div>
+      </article>
+      <!-- LUCHADOR 3 -->
+      <article class="card" data-rol="tecnico">
+        <div class="card-img"><img loading="lazy" src="images/luchador-3.jpg" alt="Foto de El Enviado"></div>
+        <div class="card-body">
+          <h4>El Enviado</h4>
+          <p class="rol">Tecnico</p>
+          <p>El Rey del Aire.</p>
+        </div>
+      </article>
+      <!-- LUCHADOR 4 -->
+      <article class="card" data-rol="rudo">
+        <div class="card-img"><img loading="lazy" src="images/luchador-4.jpg" alt="Foto de La Mole"></div>
+        <div class="card-body">
+          <h4>La Mole</h4>
+          <p class="rol">Rudo</p>
+          <p>El Rebelde de los 4 Fantásticos.</p>
+        </div>
+      </article>
+      <!-- LUCHADOR 5 -->
+      <article class="card" data-rol="rudo">
+        <div class="card-img"><img loading="lazy" src="images/luchador-5.jpg" alt="Foto de Hijo de Penta Black"></div>
+        <div class="card-body">
+          
+          <h4>Hijo de Penta Black</h4>
+          <p class="rol">Rudo</p>
+          
+          <p>El bien y el Mal de la Lucha Libre.</p>
+        </div>
+      </article>
+      <!-- LUCHADOR 6 -->
+      <article class="card" data-rol="tecnico">
+        <div class="card-img"><img loading="lazy" src="images/luchador-6.jpg" alt="Foto de Soberbio"></div>
+        <div class="card-body">
+          <h4>Soberbio</h4>
+          <p class="rol">Tecnico</p>
+          <p>El consentido del pueblo.</p>
+        </div>
+      </article>
 
-    function mostrarModal(nombre, imagen, info, descripcion, descripcion2, descripcion3, descripcion4, descripcion5,descripcion6, descripcion7, descripcion8, descripcion9, descripcion10) {
-      document.getElementById('modal-nombre').textContent = nombre;
-      document.getElementById('modal-img').src = imagen;
-      document.getElementById('modal-info').textContent = info;
-      document.getElementById('modal-descripcion').textContent = descripcion;
-      document.getElementById('modal-descripcion2').textContent = descripcion2;
-      document.getElementById('modal-descripcion3').textContent = descripcion3;
-      document.getElementById('modal-descripcion4').textContent = descripcion4;
-      document.getElementById('modal-descripcion5').textContent = descripcion5;
-      document.getElementById('modal-descripcion6').textContent = descripcion6;
-      document.getElementById('modal-descripcion7').textContent = descripcion7;
-      document.getElementById('modal-descripcion8').textContent = descripcion8;
-       document.getElementById('modal-descripcion9').textContent = descripcion9;
-       document.getElementById('modal-descripcion10').textContent = descripcion10;
+       <!-- LUCHADOR 7 -->
+      <article class="card" data-rol="rudo">
+        <div class="card-img"><img loading="lazy" src="images/luchador-7.JPG" alt="Foto de Halcon Fire"></div>
+        <div class="card-body">
+          
+        <h4>Halcon Fire</h4>
+          <p class="rol">Rudo</p>
+          <p>El Polemico del ring.</p>
+        </div>
+      </article>
 
-      
+       <!-- LUCHADOR 8 -->
+      <article class="card" data-rol="rudo">
+        <div class="card-img"><img loading="lazy" src="images/luchador-8.JPG" alt="Foto de Reycko"></div>
+        <div class="card-body">
+          
+        <h4>Reycko</h4>
+          <p class="rol">Rudo</p>
+          <p>Fundador de la Cli-K.</p>
+        </div>
+      </article>
+
+       <!-- LUCHADOR 9 -->
+      <article class="card" data-rol="rudo">
+        <div class="card-img"><img loading="lazy" src="images/luchador-9.JPG" alt="Foto de Mr Reggae"></div>
+        <div class="card-body">
+          
+        <h4>Mr Reggae</h4>
+          <p class="rol">Rudo</p>
+          <p>El sanguinario de Guadalajara.</p>
+        </div>
+      </article>
+
+       <!-- LUCHADOR 10 -->
+      <article class="card" data-rol="tecnico">
+        <div class="card-img"><img loading="lazy" src="images/luchador-10.JPG" alt="Foto de Jet Lee"></div>
+        <div class="card-body">
+          
+        <h4>Jet Lee</h4>
+          <p class="rol">Tecnico</p>
+          <p>El Arte Marcialista de fama internacional.</p>
+        </div>
+      </article>
+
+        <!-- LUCHADOR 11 -->
+      <article class="card" data-rol="tecnico">
+        <div class="card-img"><img loading="lazy" src="images/luchador-11.JPG" alt="Foto de Chuy Molina"></div>
+        <div class="card-body">
+          
+        <h4>Chuy Molina</h4>
+          <p class="rol">Tecnico</p>
+          <p>El Recio del puerto.</p>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="sub-cat">Staff</h3>
+    <div class="grid-cards">
+       <!-- STAFF 0 -->
+      <article class="card" data-rol="promotor">
+        <div class="card-img"><img loading="lazy" src="images/staff-0.JPG" alt="Foto de Ing. Jesús Sanchez"></div>
+        <div class="card-body">
+          <h4>Ing. Jesús Sanchez</h4>
+          <p class="rol">Promotor</p>
+          <p>Creador de la promotora promociones 612.</p>
+        </div>
+      </article>
+      <!-- STAFF 1 -->
+      <article class="card" data-rol="fotografa">
+        <div class="card-img"><img loading="lazy" src="images/staff-1.jpg" alt="Foto de Nahy Sandoval"></div>
+        <div class="card-body">
+          <h4>Nahy Sandoval</h4>
+          <p class="rol">Fotografa</p>
+          <p>Inmortaliza cada función con su gran visión en fotografía.</p>
+        </div>
+      </article>
+      <!-- STAFF 2 -->
+      <article class="card" data-rol="referee">
+        <div class="card-img"><img loading="lazy" src="images/staff-2.jpg" alt="Foto de Axel Evans"></div>
+        <div class="card-body">
+          <h4>Axel Evans</h4>
+          <p class="rol">Referee</p>
+          <p>Encargado de poner el orden (aveces) sobre el ring.</p>
+        </div>
+      </article>
+     
+      <!-- STAFF 4 -->
+      <article class="card" data-rol="cantante">
+        <div class="card-img"><img loading="lazy" src="images/staff-4.jpg" alt="Foto de Yessy Rodman"></div>
+        <div class="card-body">
+          <h4>Yessy Rodman</h4>
+          <p class="rol">Cantante</p>
+          <p>Pone el ambiente en cada función.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTOS ================= -->
+<section id="eventos" class="seccion">
+  <div class="contenedor">
+    <h2 class="seccion-titulo">PROXIMO <span>EVENTO</span></h2>
+    <p class="seccion-sub">No te pierdas la función</p>
+    <div class="evento-grid">
+      <div class="evento-cartel">
+        <span class="evento-badge">En Curso</span>
+        <img loading="lazy" src="images/cartel-evento.jpg" alt="Cartel del evento">
+      </div>
+      <div class="evento-info">
+        <h3>GRAN CIERRE DE <span>TEMPORADA</span></h3>
+        <p>CUANDO UNA DINASTIA REGRESA... LA HISTORIA VUELVE A ESCRIBIRSE</p>
+         <p>Hace 30 años, una de las dinastía más importantes de la lucha libre dejó de pisar tierras sudcalifornianas, la espera terminó. El Santo Jr regresa a Baja California Sur y no viene para una noche cualquiera</p>
+        <ul class="evento-meta">
+          <li><span class="ico">&#128197;</span> Fecha: Sábado 05 de Diciembre, 2026</li>
+          <li><span class="ico">&#128340;</span> Hora: 7:00 PM</li>
+          <li><span class="ico">&#128205;</span> Lugar: Cancha sindicato de burócratas.</li>
+        </ul>
+        <!-- Cuenta regresiva: cambia la fecha en data-fecha (hora de La Paz, UTC-7) -->
+        <div class="cuenta" id="cuenta" data-fecha="2026-12-05T19:00:00-07:00" role="timer" aria-label="Tiempo para el evento">
+          <div><b class="cuenta-num">00</b><small>Días</small></div>
+          <div><b class="cuenta-num">00</b><small>Horas</small></div>
+          <div><b class="cuenta-num">00</b><small>Min</small></div>
+          <div><b class="cuenta-num">00</b><small>Seg</small></div>
+        </div>
+        <!-- Reemplaza el enlace de abajo por el de tu evento en Eventbrite -->
+        <a href="https://www.eventbrite.com/e/promociones-612-cierre-de-temporada-tickets-2004924484103?aff=oddtdtcreator" target="_blank" rel="noopener" class="btn btn-oro">Comprar Boletos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ESCUELA ================= -->
+<section id="escuela" class="seccion bloque-fondo">
+  <div class="contenedor">
+    <h2 class="seccion-titulo">ESCUELA DE <span>LUCHA LIBRE</span></h2>
+    <p class="seccion-sub">Forma parte de la nueva generación</p>
+    <div class="escuela-grid">
+      <div class="escuela-txt">
+        <h3>APRENDE A <span>LUCHAR</span></h3>
+        <p>En nuestra escuela formamos a los futuros idolos del ring. Clases para principiantes y avanzados, con entrenadores de experiencia que te enseñaran desde los fundamentos hasta las tecnicas más espectaculares.</p>
+        <ul class="lista-check">
+          <li>Entrenamiento desde cero, sin experiencia previa</li>
+          <li>Clases para niños, jóvenes y adultos</li>
+          <li>Preparación física y técnica sobre el ring</li>
+          <li>Oportunidad de presentarte en funciones reales</li>
+          <li>Conoce al maestro La Mole</li>
+        </ul>
+        <!-- CAMBIA el numero por el WhatsApp del promotor -->
+        <a href="https://wa.me/526681645434?text=Hola%20quiero%20informacion%20sobre%20la%20escuela%20de%20lucha%20libre" target="_blank" rel="noopener" class="btn btn-wp">Inscribete por WhatsApp</a>
+      </div>
+      <div class="escuela-fotos">
+        <img loading="lazy" src="images/escuela-1.jpg" alt="Escuela de lucha libre">
+        <img loading="lazy" src="images/escuela-2.jpg" alt="Entrenamiento">
+        <img loading="lazy" src="images/escuela-3.jpg" alt="Alumnos">
+        <img loading="lazy" src="images/escuela-4.jpg" alt="Ring de entrenamiento">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERIA ================= -->
+<section id="galeria" class="seccion">
+  <div class="contenedor">
+    <h2 class="seccion-titulo">GALERIA DE <span>EVENTOS</span></h2>
+    <p class="seccion-sub">Los mejores momentos sobre el ring</p>
+    <div class="galeria">
+      <a href="images/galeria-1.jpg" target="_blank"><img loading="lazy" src="images/galeria-1.jpg" alt="Evento 1"></a>
+      <a href="images/galeria-2.jpg" target="_blank"><img loading="lazy" src="images/galeria-2.jpg" alt="Evento 2"></a>
+      <a href="images/galeria-3.jpg" target="_blank"><img loading="lazy" src="images/galeria-3.jpg" alt="Evento 3"></a>
+      <a href="images/galeria-4.jpg" target="_blank"><img loading="lazy" src="images/galeria-4.jpg" alt="Evento 4"></a>
+      <a href="images/galeria-5.jpg" target="_blank"><img loading="lazy" src="images/galeria-5.jpg" alt="Evento 5"></a>
+      <a href="images/galeria-6.jpg" target="_blank"><img loading="lazy" src="images/galeria-6.jpg" alt="Evento 6"></a>
+      <a href="images/galeria-7.jpg" target="_blank"><img loading="lazy" src="images/galeria-7.jpg" alt="Evento 7"></a>
+      <a href="images/galeria-8.jpg" target="_blank"><img loading="lazy" src="images/galeria-8.jpg" alt="Evento 8"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section id="contacto" class="seccion">
+  <div class="contenedor">
+    <h2 class="seccion-titulo">SIGUENOS EN <span>REDES</span></h2>
+    <p class="seccion-sub">No te pierdas ninguna función</p>
+    <div class="redes">
+      <!-- Cambia los enlaces (#) por tus redes oficiales -->
+      <a class="red" href="https://www.facebook.com/share/1HqsgPFV4n/?mibextid=wwXIfr" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12z"/></svg>
+        <span>Facebook</span><small>@promociones612</small>
+      </a>
+      <a class="red" href="https://www.instagram.com/promociones612oficial?xtok=c3EwZDFnMDNmNGFn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.2 2.3.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1.1.4 2.3.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.9-.4 2.3-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.3-2.3.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.2-2.3-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1.1-.4-2.3-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.9.4-2.3.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.3 2.3-.4 1.3-.1 1.7-.1 4.9-.1zM12 6.9a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-8.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg>
+        <span>Instagram</span><small>@promociones612</small>
+      </a>
     
-      document.getElementById('modal-roster').style.display = 'block';
-    }
+      <a class="red" href="https://wa.me/526681645424" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-5.6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.5-.2-.3.2-.3.6-1 .1-.1 0-.3 0-.4l-.8-1.8c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.3.1.2 1.5 2.4 3.7 3.3 1.4.6 1.9.6 2.6.5.4-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.5-.4z"/></svg>
+        <span>WhatsApp</span><small>Contacto directo</small>
+      </a>
+    </div>
+  </div>
+</section>
 
-    function cerrarModal() {
-      document.getElementById('modal-roster').style.display = 'none';
-    }
+<!-- ===== PIE DE PÁGINA ===== -->
+<footer>
+  <div class="logo">
+    <img src="images/logo.png" alt="Promociones 612 Oficial" style="height:56px">
+  </div>
+  <p>&copy; 2026 Promociones 612 Oficial &mdash; Lucha Libre en La Paz, Baja California Sur.</p>
+  <p class="cred">promociones612oficial.com &middot; Todos los derechos reservados.</p>
+</footer>
 
-    document.addEventListener("DOMContentLoaded", () => {
-      const btn = document.getElementById("toggleStaffBtn");
-      const staff = document.getElementById("staffContainer");
+<!-- Botón para volver arriba -->
+<button class="subir" id="subir" aria-label="Volver arriba">&uarr;</button>
 
-      btn.addEventListener("click", () => {
-        if (staff.style.display === "none") {
-          staff.style.display = "flex";
-          btn.textContent = "👥 Ocultar Staff";
-        } else {
-          staff.style.display = "none";
-          btn.textContent = "👥 Ver Staff";
-        }
-      });
-    });
+<!-- Visor de la galería: se abre al hacer clic en una foto -->
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="visor-cerrar" aria-label="Cerrar">&times;</button>
+  <button class="visor-prev" aria-label="Foto anterior">&#10094;</button>
+  <img alt="">
+  <button class="visor-sig" aria-label="Foto siguiente">&#10095;</button>
+</div>
 
-     let tipoSeleccionado = "";
-    let precioSeleccionado = 0;
-
-    function abrirCompra(tipo, precio) {
-      tipoSeleccionado = tipo;
-      precioSeleccionado = precio;
-      document.getElementById("boleto-tipo").textContent = "Boleto: " + tipo;
-      document.getElementById("boleto-precio").textContent = "Precio: $" + precio;
-      document.getElementById("modal").style.display = "block";
-    }
-
-    function cerrarModal() {
-      document.getElementById("modal").style.display = "none";
-    }
-
-    // Cuando se envía el formulario, llamar backend
-    document.getElementById("form-compra").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const cantidad = document.getElementById("cantidad").value;
-
-      const res = await fetch("/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tipo: tipoSeleccionado, precio: precioSeleccionado, cantidad })
-      });
-
-      const data = await res.json();
-      window.location.href = data.url; // Redirige a Stripe Checkout
-    });
-  </script>
-  <script>
-   
-  </script>
-
+<!-- Todo el JavaScript (animaciones, menú, filtros, cuenta regresiva) está en script.js -->
+<script src="script.js" defer></script>
 </body>
 </html>
-
-

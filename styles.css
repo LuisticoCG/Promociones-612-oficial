@@ -1,0 +1,817 @@
+/* =====================================================
+   styles.css | Promociones 612 Oficial
+   Va junto a index.html y script.js (misma carpeta).
+   ===================================================== */
+
+/* Colores de la marca: cámbialos aquí y se actualizan en toda la página */
+:root {
+  --rojo:#d11b1b;
+  --rojo-osc:#8f0f0f;
+  --oro:#f2c14e;
+  --negro:#0d0d10;
+  --gris:#1a1a20;
+  --gris2:#24242c;
+  --claro:#f4f4f6;
+  --txt:#e8e8ec;
+}
+/* Reinicio: quita márgenes por defecto y hace que el padding no agrande las cajas */
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+/* Scroll suave al ir a una sección */
+html {
+  scroll-behavior:smooth;
+}
+/* Fuente base, fondo negro y texto claro */
+body {
+  font-family:'Barlow',sans-serif;
+  background:var(--negro);
+  color:var(--txt);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+/* Títulos con la fuente Anton, en mayúsculas */
+h1,h2,h3,.titulo {
+  font-family:'Anton',sans-serif;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  line-height:1.05;
+}
+/* Clase para usar la fuente Oswald */
+.oswald {
+  font-family:'Oswald',sans-serif;
+}
+/* Los enlaces heredan el color y sin subrayado */
+a {
+  color:inherit;
+  text-decoration:none;
+}
+/* Las imágenes nunca se salen de su caja */
+img {
+  max-width:100%;
+  display:block;
+}
+/* Caja centrada de 1180px que alinea el contenido */
+.contenedor {
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 20px;
+}
+/* Espacio arriba y abajo de cada sección */
+.seccion {
+  padding:90px 0;
+}
+/* Título grande de cada sección */
+.seccion-titulo {
+  font-size:clamp(2rem,5vw,3.3rem);
+  text-align:center;
+  margin-bottom:12px;
+}
+.seccion-titulo span {
+  color:var(--rojo);
+}
+/* Subtítulo dorado debajo del título */
+.seccion-sub {
+  text-align:center;
+  color:var(--oro);
+  font-family:'Oswald';
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:.95rem;
+  margin-bottom:50px;
+}
+.divisor {
+  width:70px;
+  height:4px;
+  background:var(--rojo);
+  margin:0 auto 46px;
+  border-radius:2px;
+}
+/* Botón rojo base */
+.btn {
+  display:inline-block;
+  background:var(--rojo);
+  color:#fff;
+  font-family:'Oswald';
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  padding:15px 38px;
+  border-radius:4px;
+  transition:.25s;
+  border:2px solid var(--rojo);
+  cursor:pointer;
+  font-size:1rem;
+}
+/* Botón al pasar el mouse: se vacía y sube un poco */
+.btn:hover {
+  background:transparent;
+  color:var(--rojo);
+  transform:translateY(-3px);
+}
+/* Variante dorada del botón */
+.btn-oro {
+  background:var(--oro);
+  border-color:var(--oro);
+  color:#111;
+}
+.btn-oro:hover {
+  background:transparent;
+  color:var(--oro);
+}
+
+/* NAV */
+/* Menú fijo arriba con fondo borroso */
+header {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+  transition:.3s;
+  background:rgba(13,13,16,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(242,193,78,.15);
+}
+/* Acomoda logo y enlaces en una fila */
+nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 20px;
+  max-width:1180px;
+  margin:0 auto;
+}
+/* Logo + nombre */
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo img {
+  height:52px;
+  width:auto;
+}
+.logo-txt {
+  font-family:'Anton';
+  font-size:1.25rem;
+  line-height:1;
+}
+.logo-txt span {
+  color:var(--rojo);
+}
+/* Lista de enlaces del menú */
+.nav-links {
+  display:flex;
+  gap:28px;
+  list-style:none;
+  align-items:center;
+}
+.nav-links a {
+  font-family:'Oswald';
+  font-weight:500;
+  text-transform:uppercase;
+  font-size:.9rem;
+  letter-spacing:1px;
+  transition:.2s;
+  position:relative;
+}
+.nav-links a:hover {
+  color:var(--oro);
+}
+/* Rayita roja que crece debajo del enlace */
+.nav-links a::after {
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:var(--rojo);
+  transition:.25s;
+}
+.nav-links a:hover::after {
+  width:100%;
+}
+/* Botón hamburguesa (solo se ve en celular) */
+.menu-btn {
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+.menu-btn span {
+  width:26px;
+  height:3px;
+  background:#fff;
+  border-radius:2px;
+  transition:.3s;
+}
+
+/* HERO */
+/* Portada a pantalla completa con foto de fondo oscurecida */
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  background:linear-gradient(rgba(13,13,16,.72),rgba(13,13,16,.88)),url('images/hero.jpg') center/cover no-repeat;
+  padding:120px 20px 60px;
+}
+/* Número 612 gigante y transparente detrás del texto */
+.hero::before {
+  content:'612';
+  position:absolute;
+  font-family:'Anton';
+  font-size:40vw;
+  color:rgba(255,255,255,.03);
+  top:50%;
+  left:50%;
+  transform:translate(-50%,calc(-50% + var(--py,0px)));
+  z-index:0;
+  pointer-events:none;
+}
+/* Caja del texto de la portada */
+.hero-contenido {
+  position:relative;
+  z-index:2;
+  max-width:860px;
+}
+.hero .tag {
+  color:var(--oro);
+  font-family:'Oswald';
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:1rem;
+  margin-bottom:18px;
+}
+.hero h1 {
+  font-size:clamp(2.6rem,9vw,6rem);
+  margin-bottom:8px;
+}
+.hero h1 span {
+  color:var(--rojo);
+}
+.hero p {
+  font-size:1.15rem;
+  max-width:620px;
+  margin:0 auto 34px;
+  color:#cfcfd6;
+}
+/* Fila de botones de la portada */
+.hero-botones {
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+/* QUIENES SOMOS */
+/* Dos columnas: fotos y texto */
+.nosotros-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+.nosotros-txt h2 {
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  margin-bottom:20px;
+}
+.nosotros-txt h2 span {
+  color:var(--rojo);
+}
+.nosotros-txt p {
+  margin-bottom:16px;
+  color:#c9c9d0;
+}
+/* Cuadrícula de 3 fotos (una grande y dos chicas) */
+.nosotros-fotos {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:14px;
+}
+.nosotros-fotos img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:8px;
+  border:2px solid var(--gris2);
+  min-height:150px;
+}
+.nosotros-fotos img:first-child {
+  grid-row:span 2;
+  min-height:314px;
+}
+/* Fila de estadísticas */
+.stats {
+  display:flex;
+  gap:30px;
+  margin-top:28px;
+  flex-wrap:wrap;
+}
+.stat b {
+  font-family:'Anton';
+  font-size:2.2rem;
+  color:var(--oro);
+  display:block;
+}
+.stat small {
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-family:'Oswald';
+  color:#aaa;
+}
+
+/* ROSTER */
+/* Sección con fondo gris para separar bloques */
+.bloque-fondo {
+  background:var(--gris);
+}
+/* Subtítulo con rayita roja (Luchadores / Staff) */
+.sub-cat {
+  font-family:'Anton';
+  font-size:1.6rem;
+  text-transform:uppercase;
+  margin:0 0 26px;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.sub-cat::before {
+  content:'';
+  width:34px;
+  height:4px;
+  background:var(--rojo);
+}
+/* Cuadrícula que acomoda las tarjetas según el ancho */
+.grid-cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:24px;
+  margin-bottom:60px;
+}
+/* Tarjeta de luchador o staff */
+.card {
+  background:var(--gris2);
+  border-radius:10px;
+  overflow:hidden;
+  transition:.3s;
+  border:1px solid rgba(255,255,255,.06);
+}
+/* Al pasar el mouse la tarjeta sube y el borde se pone rojo */
+.card:hover {
+  transform:translateY(-8px);
+  border-color:var(--rojo);
+}
+/* Marco de la foto (proporción 3:4) */
+.card-img {
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:#111;
+}
+.card-img img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+.card:hover .card-img img {
+  transform:scale(1.07);
+}
+/* Textos de la tarjeta */
+.card-body {
+  padding:18px 16px;
+}
+.card-body h4 {
+  font-family:'Anton';
+  font-size:1.3rem;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.card-body .rol {
+  color:var(--oro);
+  font-family:'Oswald';
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-size:.8rem;
+  margin-bottom:10px;
+}
+.card-body p {
+  font-size:.92rem;
+  color:#b9b9c0;
+}
+
+/* EVENTOS */
+/* Dos columnas: cartel e información */
+.evento-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+/* Cartel con borde dorado y sombra */
+.evento-cartel {
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  border:3px solid var(--oro);
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+}
+.evento-cartel img {
+  width:100%;
+}
+/* Etiqueta roja "En Curso" sobre el cartel */
+.evento-badge {
+  position:absolute;
+  top:16px;
+  left:16px;
+  background:var(--rojo);
+  color:#fff;
+  font-family:'Oswald';
+  font-weight:600;
+  text-transform:uppercase;
+  padding:7px 16px;
+  border-radius:4px;
+  letter-spacing:1px;
+  font-size:.85rem;
+}
+.evento-info h3 {
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  margin-bottom:16px;
+}
+.evento-info h3 span {
+  color:var(--rojo);
+}
+/* Lista de fecha, hora y lugar */
+.evento-meta {
+  list-style:none;
+  margin:24px 0 30px;
+}
+.evento-meta li {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  font-family:'Oswald';
+  font-size:1.05rem;
+}
+.evento-meta .ico {
+  color:var(--oro);
+  font-size:1.3rem;
+  width:26px;
+  text-align:center;
+}
+
+/* ESCUELA */
+/* Dos columnas: texto y fotos */
+.escuela-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+/* Cuadrícula de 4 fotos */
+.escuela-fotos {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.escuela-fotos img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:8px;
+  border:2px solid var(--gris2);
+}
+.escuela-txt h3 {
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  margin-bottom:18px;
+}
+.escuela-txt h3 span {
+  color:var(--rojo);
+}
+.escuela-txt p {
+  margin-bottom:16px;
+  color:#c9c9d0;
+}
+/* Lista con palomitas doradas */
+.lista-check {
+  list-style:none;
+  margin:20px 0 30px;
+}
+.lista-check li {
+  padding:8px 0 8px 32px;
+  position:relative;
+  font-family:'Oswald';
+  font-size:1.05rem;
+}
+.lista-check li::before {
+  content:'\2713';
+  position:absolute;
+  left:0;
+  color:var(--oro);
+  font-weight:bold;
+}
+/* Botón verde de WhatsApp */
+.btn-wp {
+  background:#25d366;
+  border-color:#25d366;
+  color:#fff;
+}
+.btn-wp:hover {
+  background:transparent;
+  color:#25d366;
+}
+
+/* GALERIA */
+/* Cuadrícula de fotos de la galería */
+.galeria {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:12px;
+}
+.galeria a {
+  overflow:hidden;
+  border-radius:8px;
+  aspect-ratio:1;
+  background:#111;
+}
+.galeria img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+.galeria a:hover img {
+  transform:scale(1.1);
+}
+
+/* CONTACTO */
+/* Fondo con foto fija (efecto parallax) y texto centrado */
+#contacto {
+  background:linear-gradient(rgba(13,13,16,.9),rgba(13,13,16,.95)),url('images/hero.jpg') center/cover fixed;
+  text-align:center;
+}
+/* Fila de tarjetas de redes sociales */
+.redes {
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:40px;
+}
+/* Tarjeta de una red social */
+.red {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  background:var(--gris2);
+  padding:26px 34px;
+  border-radius:10px;
+  transition:.3s;
+  min-width:140px;
+  border:1px solid rgba(255,255,255,.06);
+}
+.red:hover {
+  transform:translateY(-6px);
+  border-color:var(--rojo);
+  background:var(--gris);
+}
+.red svg {
+  width:38px;
+  height:38px;
+  fill:var(--oro);
+}
+.red span {
+  font-family:'Oswald';
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-size:.9rem;
+}
+.red small {
+  color:#999;
+  font-size:.8rem;
+}
+
+/* FOOTER */
+/* Pie de página */
+footer {
+  background:#070709;
+  padding:40px 20px;
+  text-align:center;
+  border-top:1px solid rgba(242,193,78,.15);
+}
+footer .logo {
+  justify-content:center;
+  margin-bottom:16px;
+}
+footer p {
+  color:#888;
+  font-size:.9rem;
+}
+footer .cred {
+  margin-top:10px;
+  font-size:.8rem;
+  color:#555;
+}
+
+/* CELULAR Y TABLET: ajustes para pantallas de 860px o menos */
+@media (max-width: 860px) {
+  /* Lista de enlaces del menú */
+  .nav-links {
+    position:fixed;
+    top:0;
+    right:-100%;
+    height:100vh;
+    width:70%;
+    max-width:300px;
+    background:var(--gris);
+    flex-direction:column;
+    justify-content:center;
+    gap:34px;
+    transition:.35s;
+    box-shadow:-10px 0 40px rgba(0,0,0,.5);
+  }
+  .nav-links.open {
+    right:0;
+  }
+  /* Botón hamburguesa (solo se ve en celular) */
+  .menu-btn {
+    display:flex;
+    z-index:1001;
+  }
+  .nosotros-grid,.evento-grid,.escuela-grid {
+    grid-template-columns:1fr;
+  }
+  /* Cuadrícula de 3 fotos (una grande y dos chicas) */
+  .nosotros-fotos {
+    order:-1;
+  }
+  /* Espacio arriba y abajo de cada sección */
+  .seccion {
+    padding:64px 0;
+  }
+}
+
+
+/* =====================================================
+   MEJORAS NUEVAS: animaciones e interacciones
+   (lo controla script.js; los colores son los mismos)
+   ===================================================== */
+
+/* Accesibilidad: aro dorado visible al navegar con teclado */
+a:focus-visible,button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+/* Al ir a una sección, el menú fijo no la tapa */
+section[id]{scroll-margin-top:70px}
+
+/* ---------- PANTALLA DE CARGA ---------- */
+/* Sin JavaScript no se muestra, así nunca se queda trabada */
+.preloader{display:none;position:fixed;inset:0;z-index:5000;background:var(--negro);justify-items:center;align-content:center;gap:18px;transition:opacity .6s,visibility .6s}
+.js .preloader{display:grid}
+body.cargado .preloader{opacity:0;visibility:hidden}
+.preloader-num{font-family:'Anton',sans-serif;font-size:clamp(5rem,22vw,11rem);line-height:1;color:var(--rojo);animation:latido 1s ease-in-out infinite}
+.preloader-barra{width:min(240px,60vw);height:4px;background:var(--gris2);border-radius:2px;overflow:hidden}
+.preloader-barra::after{content:'';display:block;height:100%;background:linear-gradient(90deg,var(--rojo),var(--oro));animation:cargando 1.1s ease-in-out forwards}
+
+/* ---------- BARRA DE PROGRESO (se llena al bajar) ---------- */
+.progreso{position:fixed;top:0;left:0;width:100%;height:4px;z-index:1100;background:linear-gradient(90deg,var(--rojo),var(--oro));transform:scaleX(0);transform-origin:left}
+
+/* ---------- MENÚ ---------- */
+/* Menú fijo: al bajar se oscurece, le sale sombra y el logo se achica */
+header.scrolled{background:rgba(13,13,16,.98);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.logo img{transition:height .3s}
+header.scrolled .logo img{height:42px}
+/* Enlace de la sección que estás viendo */
+.nav-links a.activo{color:var(--oro)}
+.nav-links a.activo::after{width:100%}
+/* Las 3 rayitas del botón móvil se vuelven una X */
+.menu-btn.activo span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-btn.activo span:nth-child(2){opacity:0}
+.menu-btn.activo span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* ---------- HERO ---------- */
+.hero{overflow:hidden}
+/* Canvas donde script.js dibuja las brasas que suben */
+#brasas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+/* Luz roja que sigue al mouse */
+.hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle 340px at var(--mx,50%) var(--my,35%),rgba(209,27,27,.22),transparent 70%)}
+/* El "612" del título late con un brillo rojo */
+.hero h1 span{text-shadow:0 0 26px rgba(209,27,27,.6);animation:brillo 3s ease-in-out infinite}
+/* Línea con palabras que se escriben solas */
+.hero .hero-rota{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:2px;font-size:1.2rem;color:#fff;min-height:1.8em;margin-bottom:26px}
+#rota{color:var(--oro)}
+#rota::after{content:'';display:inline-block;width:3px;height:1em;margin-left:4px;vertical-align:-.1em;background:var(--rojo);animation:parpadeo 1s steps(1) infinite}
+/* Entrada del hero: cada elemento aparece uno tras otro; el título entra con "impacto" */
+.js body:not(.cargado) .hero-contenido>*{opacity:0}
+.hero-contenido>:nth-child(2){--i:1}
+.hero-contenido>:nth-child(3){--i:2}
+.hero-contenido>:nth-child(4){--i:3}
+.hero-contenido>:nth-child(5){--i:4}
+body.cargado .hero-contenido>*{animation:subir .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*.14s + .2s)}
+body.cargado .hero h1{animation:impacto .9s cubic-bezier(.2,.8,.2,1) backwards .35s}
+/* El botón principal lanza un pulso para llamar la atención */
+.hero .btn:not(.btn-oro){animation:pulso 2.4s ease-out 2s infinite}
+
+/* ---------- BOTONES: destello al pasar el mouse ---------- */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg)}
+.btn:hover::after{left:140%;transition:left .7s}
+
+/* ---------- CINTA QUE SE MUEVE (entre el hero y "Quiénes somos") ---------- */
+.cinta{position:relative;z-index:3;overflow:hidden;background:var(--rojo);transform:rotate(-1.2deg);margin:-26px -10px 20px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.cinta-pista{display:flex;width:max-content;animation:cinta 28s linear infinite}
+.cinta:hover .cinta-pista{animation-play-state:paused}
+.cinta span{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.15rem;letter-spacing:1px;padding:12px 0;white-space:nowrap}
+/* Separador: barrita dorada inclinada */
+.cinta i{flex:none;width:14px;height:26px;margin:11px 34px;background:var(--oro);transform:skewX(-20deg)}
+
+/* ---------- APARECER AL HACER SCROLL ---------- */
+/* script.js agrega .visto cuando el elemento entra en pantalla.
+   Se usa "backwards" para que al terminar el hover siga funcionando. */
+.js .reveal:not(.visto),.js .reveal-img:not(.visto),.js .reveal-pop:not(.visto){opacity:0}
+.reveal.visto{animation:subir .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+.reveal-pop.visto{animation:pop .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0s)}
+.reveal-img.visto{animation:cortar .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+
+/* ---------- SECCIONES CON BORDE INCLINADO ---------- */
+.bloque-fondo{padding:130px 0;margin:-30px 0;clip-path:polygon(0 36px,100% 0,100% calc(100% - 36px),0 100%)}
+
+/* ---------- NÚMEROS QUE SUBEN (estadísticas) ---------- */
+.stat b{font-variant-numeric:tabular-nums}
+
+/* ---------- TARJETAS DEL ROSTER ---------- */
+.card{position:relative}
+/* Línea de color arriba: roja = rudo, dorada = técnico */
+.card[data-rol="rudo"]{border-top:3px solid var(--rojo)}
+.card[data-rol="tecnico"]{border-top:3px solid var(--oro)}
+/* Brillo que sigue al mouse (posición --gx / --gy la pone script.js) */
+.card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.14),transparent 55%)}
+.card:hover::after{opacity:1}
+
+/* ---------- FILTROS DEL ROSTER ---------- */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filtro{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:.9rem;padding:9px 22px;border-radius:30px;border:2px solid var(--gris2);background:transparent;color:var(--txt);cursor:pointer;transition:.25s}
+.filtro:hover{border-color:var(--oro);color:var(--oro)}
+.filtro.activo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+
+/* ---------- CUENTA REGRESIVA DEL EVENTO ---------- */
+.cuenta{display:flex;gap:12px;margin:0 0 30px}
+.cuenta div{flex:1;max-width:96px;text-align:center;padding:12px 6px;background:var(--gris2);border:1px solid rgba(242,193,78,.25);border-radius:8px}
+.cuenta-num{display:block;font-family:'Anton',sans-serif;font-size:2.1rem;line-height:1;color:var(--oro);font-variant-numeric:tabular-nums}
+.cuenta small{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:.75rem;color:#aaa}
+.cuenta-fin{font-family:'Anton',sans-serif;font-size:1.4rem;color:var(--oro)}
+
+/* ---------- GALERÍA AMPLIADA (lightbox) ---------- */
+.galeria a{cursor:zoom-in}
+.visor{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:rgba(7,7,9,.94);opacity:0;visibility:hidden;transition:.3s}
+.visor.abierto{opacity:1;visibility:visible}
+.visor img{max-width:90vw;max-height:84vh;border-radius:8px;border:2px solid var(--gris2);box-shadow:0 20px 60px #000}
+.visor button{position:absolute;width:48px;height:48px;border-radius:50%;font-size:1.4rem;color:#fff;background:rgba(26,26,32,.85);border:2px solid var(--gris2);cursor:pointer;transition:.25s}
+.visor button:hover{background:var(--rojo);border-color:var(--rojo)}
+.visor-cerrar{top:20px;right:20px}
+.visor-prev{left:20px;top:50%;margin-top:-24px}
+.visor-sig{right:20px;top:50%;margin-top:-24px}
+
+/* ---------- BOTÓN PARA VOLVER ARRIBA ---------- */
+.subir{position:fixed;right:20px;bottom:20px;z-index:900;width:48px;height:48px;border-radius:50%;font-size:1.3rem;color:#fff;background:var(--rojo);border:2px solid var(--rojo);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(20px);transition:.3s}
+.subir.visible{opacity:1;visibility:visible;transform:none}
+.subir:hover{background:transparent;color:var(--rojo)}
+
+/* ---------- ANIMACIONES (keyframes) ---------- */
+@keyframes latido{50%{transform:scale(1.06);text-shadow:0 0 40px rgba(209,27,27,.7)}}
+@keyframes cargando{from{width:0}to{width:100%}}
+@keyframes subir{from{opacity:0;transform:translateY(28px)}}
+@keyframes impacto{from{opacity:0;transform:scale(1.2);filter:blur(10px)}}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.94)}}
+@keyframes cortar{from{clip-path:inset(0 100% 0 0);transform:scale(1.06)}}
+@keyframes brillo{50%{text-shadow:0 0 6px rgba(209,27,27,.3)}}
+@keyframes parpadeo{50%{opacity:0}}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(209,27,27,.6)}70%,100%{box-shadow:0 0 0 18px rgba(209,27,27,0)}}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* ---------- AJUSTES PARA CELULAR ---------- */
+@media(max-width:860px){
+  .bloque-fondo{padding:100px 0;clip-path:polygon(0 20px,100% 0,100% calc(100% - 20px),0 100%)}
+  .cinta span{font-size:1rem}
+  .cuenta div{max-width:none}
+  .visor-prev{left:8px}
+  .visor-sig{right:8px}
+}
+
+/* ---------- RESPETAR A QUIEN PREFIERE POCO MOVIMIENTO ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .preloader{display:none!important}
+  .cinta-pista{animation:none}
+}
