@@ -24,14 +24,14 @@ Soy bien fan de la lucha libre, así que cuando surgió la oportunidad de hacerl
 
 Más allá de las secciones, le metí varias animaciones para que la página se sintiera viva:
 
-- ⏳ **Pantalla de carga** con el "612" latiendo
-- 📊 **Barra de progreso** arriba que se llena mientras bajas
-- 🧭 **Menú que se resalta solo** según la sección que estás viendo
-- 🎞️ **Cinta en movimiento** con avisos (tipo noticiero)
-- 🃏 **Tarjetas en 3D** que se inclinan siguiendo el mouse
-- 🔴 **Luz roja** que sigue al cursor en la portada
-- 🎬 **Elementos que aparecen** con animación al hacer scroll
-- ⬆️ **Botón para volver arriba**
+-  **Pantalla de carga** con el "612" latiendo
+-  **Barra de progreso** arriba que se llena mientras bajas
+-  **Menú que se resalta solo** según la sección que estás viendo
+-  **Cinta en movimiento** con avisos (tipo noticiero)
+-  **Tarjetas en 3D** que se inclinan siguiendo el mouse
+-  **Luz roja** que sigue al cursor en la portada
+-  **Elementos que aparecen** con animación al hacer scroll
+-  **Botón para volver arriba**
 
 Y algo que quise cuidar: **accesibilidad**.
 
@@ -67,13 +67,13 @@ Me gusta tener todo separado: el HTML para el contenido, el CSS para el diseño 
 
 ---
 
-## 🚀 Cómo verla en tu compu
+##  Cómo verla en tu compu
 
 1. Clona el repo:
    ```bash
    git clone https://github.com/LuisticoCG/Promociones-612-oficial.git
    ```
-2. Abre `index.html` en tu navegador. Y ya, así de fácil 🙌
+2. Abre `index.html` en tu navegador. Y ya, así de fácil 
 
 >  Si usas VS Code, con la extensión **Live Server** se recarga sola cada vez que guardas.
 
